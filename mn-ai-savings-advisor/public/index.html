@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AI Хуримтлалын Зөвлөх (MVP)</title>
+  <style>
+    body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    h1{font-size:1.4rem;margin:0}
+    .card{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    label{display:block;font-size:.92rem;margin-top:8px}
+    input,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px}
+    button{padding:10px 14px;border-radius:10px;border:0;background:#0ea5e9;color:white;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    pre{white-space:pre-wrap;background:#f8fafc;border-radius:10px;padding:12px;border:1px solid #e5e7eb}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .muted{color:#6b7280}
+    .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Хуримтлалын Зөвлөх (MVP)</h1>
+    <div class="muted">Nova Life • Demo</div>
+  </header>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label>Сарын орлого (MNT)</label>
+        <input id="income" type="number" value="3000000"/>
+      </div>
+      <div>
+        <label>Сарын зардал (MNT)</label>
+        <input id="expenses" type="number" value="2000000"/>
+      </div>
+      <div>
+        <label>Одоогийн хуримтлал (MNT)</label>
+        <input id="existing" type="number" value="5000000"/>
+      </div>
+      <div>
+        <label>Сарын нэмэх дүн (MNT)</label>
+        <input id="monthly" type="number" value="400000"/>
+      </div>
+      <div>
+        <label>Жилийн өгөөж (жишээ нь 0.12 = 12%)</label>
+        <input id="return" step="0.01" type="number" value="0.12"/>
+      </div>
+      <div>
+        <label>Хугацаа (сар)</label>
+        <input id="horizon" type="number" value="24"/>
+      </div>
+      <div>
+        <label>Зорилтот дүн (MNT) — алгасаж болно</label>
+        <input id="goal" type="number" value="20000000"/>
+      </div>
+      <div>
+        <label>Яаралтай сан (сар)</label>
+        <input id="ef" type="number" value="3"/>
+      </div>
+      <div>
+        <label>Эрсдэлийн хэв шинж</label>
+        <select id="risk">
+          <option value="conservative">Conservative</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="growth">Growth</option>
+        </select>
+      </div>
+      <div>
+        <label>Нас</label>
+        <input id="age" type="number" value="30"/>
+      </div>
+      <div>
+        <label>Тэжээж буй хүмүүс (тоо)</label>
+        <input id="deps" type="number" value="0"/>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+      <button id="run">Зөвлөгөө авах</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Тоон тооцоо</h3>
+    <pre id="calc" class="mono"></pre>
+  </div>
+
+  <div class="card">
+    <h3>AI-ийн зөвлөгөө</h3>
+    <pre id="ai" class="mono"></pre>
+  </div>
+
+  <script type="module">
+    const $ = (id)=>document.getElementById(id);
+    const format = (n)=> new Intl.NumberFormat('mn-MN').format(Math.round(n));
+
+    $('run').onclick = async ()=>{
+      $('status').textContent = 'Тооцож байна...';
+      $('run').disabled = true;
+      try{
+        const body = {
+          income_mnt: Number($('income').value||0),
+          expenses_mnt: Number($('expenses').value||0),
+          existing_savings_mnt: Number($('existing').value||0),
+          monthly_contribution_mnt: Number($('monthly').value||0),
+          annual_return: Number($('return').value||0),
+          horizon_months: Number($('horizon').value||0),
+          goal_amount_mnt: Number($('goal').value||0)||null,
+          emergency_fund_months: Number($('ef').value||3),
+          risk_profile: $('risk').value,
+          age: Number($('age').value||0),
+          dependents: Number($('deps').value||0)
+        };
+
+        const r = await fetch('/api/advice', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify(body)
+        });
+        const data = await r.json();
+
+        if(!data.ok) throw new Error(data.error || 'Алдаа');
+
+        $('calc').textContent = JSON.stringify(data.calculations, null, 2);
+        $('ai').textContent = JSON.stringify(data.ai, null, 2);
+        $('status').textContent = 'Бэлэн.';
+      }catch(e){
+        $('status').textContent = 'Алдаа: ' + (e.message||e);
+      }finally{
+        $('run').disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

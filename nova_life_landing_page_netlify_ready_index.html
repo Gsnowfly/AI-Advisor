@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Life Insurance | Амьдралын төлөө</title>
+  <meta name="description" content="Nova Life — хуримтлалд суурилсан амь болон эрүүл мэндийн даатгал. Ил тод, ойлгомжтой, дижитал." />
+  <meta property="og:title" content="Nova Life Insurance | Амьдралын төлөө" />
+  <meta property="og:description" content="Хуримтлал, эрүүл мэнд, хамгаалал — таны амьдралын төлөө." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Илүү цайвар палитр, ногоон акцент */
+      --bg:#ffffff;
+      --fg:#0a1a14;          /* бараан ногоон-хар */
+      --muted:#4a655c;       /* саарал-ногоон тайлбар */
+      --soft:#f4f7f6;        /* зөөлөн цайвар дэвсгэр */
+      --card:#ffffff;        /* карт суурь */
+      --border:#dbe5e1;      /* хил */
+      --primary:#2cc08f;     /* тод ногоон */
+      --primary-600:#18a875; /* бараан ногоон */
+      --link:#0b7ea8;        /* цэнхэр холбоос */
+      --ok:#2bb673; --warn:#b08900;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--fg);background:linear-gradient(180deg,#ffffff 0%, #fbfdfc 100%);}    
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 210deg at 50% 50%, #2cc08f, #7bd3ff, #2cc08f);box-shadow:0 0 24px rgba(44,192,143,0.25)}
+    .brand h1{font-size:18px;margin:0;font-weight:800;letter-spacing:0.2px}
+    .tag{font-size:12px;color:var(--muted)}
+    .nav a.btn{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:#ffffff}
+
+    /* Hero */
+    .hero{padding:64px 0 24px;background:linear-gradient(180deg,#f9fcfb 0%, #ffffff 100%);}
+    .hero .grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px}
+    .kicker{color:var(--primary-600);font-weight:700;letter-spacing:0.3px}
+    .title{font-size:44px;line-height:1.06;margin:10px 0 10px;font-weight:800}
+    .subtitle{font-size:18px;color:var(--muted);max-width:640px}
+    .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:#ffffff;color:var(--fg);font-weight:700}
+    .btn.primary{background:linear-gradient(180deg,var(--primary),var(--primary-600));border:none;color:#ffffff;box-shadow:0 10px 24px rgba(44,192,143,0.25)}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+    .card{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:16px}
+    .card h3{margin:4px 0 8px;font-size:18px}
+    .badge{display:inline-block;font-size:11px;padding:4px 8px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--soft)}
+
+    /* Sections */
+    section{padding:40px 0;border-top:1px solid var(--border)}
+    .section-title{font-size:26px;margin:8px 0 10px}
+    .section-desc{color:var(--muted);max-width:760px}
+
+    /* Trust/Tools bar */
+    .trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .trust .pill{border:1px solid var(--border);background:var(--soft);color:var(--muted);font-size:12px;padding:6px 10px;border-radius:999px}
+
+    /* Guides */
+    .guidegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+    form{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:16px}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea{width:100%;padding:12px 12px;margin-top:6px;margin-bottom:16px;border-radius:10px;border:1px solid var(--border);background:#ffffff;color:var(--fg)}
+    .help{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 0;color:#33524a;background:#f6fbf9;border-top:1px solid var(--border)}
+    .footgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    .mini{font-size:12px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .guidegrid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .title{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Nova Life Insurance</h1>
+          <div class="tag">Амьдралын төлөө</div>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#products">Бүтээгдэхүүн</a>
+        <a class="btn" href="#guides">Гарын авлага</a>
+        <a class="btn" href="#contact">Холбогдох</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container grid">
+        <div>
+          <div class="kicker">Хуримтлалд суурилсан • Дижитал • Ил тод</div>
+          <h2 class="title">Зөвхөн нөхөн төлбөр биш — <br>амьдралыг чинь дээрдүүлэх даатгал.</h2>
+          <p class="subtitle">Монгол айл өрхийн санхүүгийг урт хугацаанд хамгаалж, өсгөх шийдлүүд. <strong>Mandal Health</strong> апп-тай уялдсан эрүүл мэндийн үйлчилгээ, 24/7 зөвлөгөө, нэхэмжлэлийн явцыг утаснаасаа хянах боломжтой.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Үнийн санал авах</a>
+            <a class="btn" href="#products">Бүтээгдэхүүн үзэх</a>
+          </div>
+          <div class="trust" aria-label="Trust bar">
+            <div class="pill">Ил тод шимтгэл</div>
+            <div class="pill">Онлайн элсэлт</div>
+            <div class="pill">AI тусламжтай нэхэмжлэл</div>
+            <div class="pill">Санхүүгийн сахилга</div>
+          </div>
+        </div>
+        <div>
+          <div class="cards">
+            <div class="card">
+              <span class="badge">Хуримтлал</span>
+              <h3>Nova Save+</h3>
+              <p class="help">Амьдралын даатгал + хуримтлал. Уян хатан хуримтлал, ил тод өгөөж, зорилтот сан.</p>
+            </div>
+            <div class="card">
+              <span class="badge">Эрүүл мэнд</span>
+              <h3>International Health</h3>
+              <p class="help">Дэлхий даяарх эмнэлгийн сүлжээ, e‑Doctor, эмийн бэлэн байдлын лавлах, апп-аас нэхэмжлэлээ дагах.</p>
+            </div>
+            <div class="card">
+              <span class="badge">Хамгаалалт</span>
+              <h3>Ипотекийн зээлийн амь даатгал</h3>
+              <p class="help">Банкны зээлтэй шууд холбогдох энгийн, ойлгомжтой хамгаалалт.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="container">
+        <h3 class="section-title">Танд тохирсон бүтээгдэхүүнүүд</h3>
+        <p class="section-desc">Ил тод дүрэм, энгийн ойлголт, хэрэглэхэд хялбар сувгаар таны зорилгод нийцсэн шийдлийг санал болгоно.</p>
+        <div class="cards" style="margin-top:16px">
+          <div class="card">
+            <h3>Nova Save+</h3>
+            <p class="help">Хуримтлал давамгай амьдралын даатгал. Татварын хөнгөлөлт ашиглах боломж, нэмэлт оруулалт, амьдралын томоохон үйл явдалд уян хатан авах/шилжүүлэх нөхцөл.</p>
+          </div>
+          <div class="card">
+            <h3>Nova Health (Mandal Health апп)</h3>
+            <p class="help">Эмнэлэг хайх, эмийн сангийн нөөц шалгах, оношлогоо/зөвлөгөө авах, нэхэмжлэлийн явцыг харах—all in one.</p>
+          </div>
+          <div class="card">
+            <h3>Ипотекийн амь даатгал</h3>
+            <p class="help">Зээлийн хамт багцах үйлчилгээ. Нэхэмжлэл, баталгаа, мэдэгдэл — бүгд дижитал.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDES / TOOLS (Standard Life-ээс санаа авч бүтэцлэв) -->
+    <section id="guides">
+      <div class="container">
+        <h3 class="section-title">Гарын авлага ба хэрэгслүүд</h3>
+        <p class="section-desc">Тэтгэврийн хуримтлал хэрхэн ажилладаг, хэдийг хэчнээн хугацаанд хуримтлуулах, ямар эрсдэл/татварын нөхцөлтэйг энгийнээр тайлбарласан мэдлэгийн сан.</p>
+        <div class="guidegrid">
+          <div class="card">
+            <h3>Хуримтлал хэрхэн эхлүүлэх вэ?</h3>
+            <p class="help">Зорилго тодорхойлох, сар тутмын хувь хэмжээ, автоматаар хуримтлуулах тохиргоо.</p>
+          </div>
+          <div class="card">
+            <h3>Тэтгэврийн тооцоолуур</h3>
+            <p class="help">Ирээдүйн хэрэгцээг ойролцоолох энгийн калькулятор. (Тун удахгүй)</p>
+          </div>
+          <div class="card">
+            <h3>Татварын хөнгөлөлт</h3>
+            <p class="help">Одоогийн хууль, журамд нийцүүлэн хуримтлалдаа татварын давуу талыг хэрхэн ашиглах тухай.</p>
+          </div>
+        </div>
+        <div class="trust" style="margin-top:16px">
+          <div class="pill">Эрсдэлийн санхүүжилт ба хөрөнгө оруулалтын зарчим</div>
+          <div class="pill">Шимтгэл, зардлын ил тод байдал</div>
+          <div class="pill">Санхүүгийн зөвлөхтэй ажиллах боломж</div>
+        </div>
+        <p class="help" style="margin-top:10px">Анхааруулга: Хуримтлал, хөрөнгө оруулалтын үнэ цэнэ хэлбэлзэж, анхны оруулснаас бага болох эрсдэлтэй. Хууль, татварын журам өөрчлөгдөж болно.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h3 class="section-title">Холбоо барих</h3>
+        <p class="section-desc">Дараах маягтыг илгээснээр манай зөвлөх нэг ажлын өдөрт багтаан тантай холбогдоно. (Netlify Forms дэмжлэгтэй)</p>
+        <div class="contact-grid">
+          <form name="contact" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact" />
+            <label>Овог, нэр
+              <input required name="name" placeholder="Таны нэр" />
+            </label>
+            <label>Имэйл
+              <input required type="email" name="email" placeholder="you@example.com" />
+            </label>
+            <label>Утас (заавал биш)
+              <input name="phone" placeholder="+976 …" />
+            </label>
+            <label>Таны хэрэгцээ
+              <textarea required name="message" rows="5" placeholder="Юунд туслалцаа хэрэгтэй байна?"></textarea>
+            </label>
+            <button class="btn primary" type="submit">Мэдээлэл илгээх</button>
+          </form>
+          <div class="card">
+            <h3>Компанийн мэдээлэл</h3>
+            <p class="help">Nova Life Insurance LLC<br>Улаанбаатар, Монгол улс</p>
+            <h3>Имэйл</h3>
+            <p class="help"><a href="mailto:hello@novalife.mn">hello@novalife.mn</a></p>
+            <h3>Ажлын байр</h3>
+            <p class="help">Underwriting, Claims, Digital Product чиглэлээр нээлттэй. <a href="mailto:careers@novalife.mn">careers@novalife.mn</a> хаягаар CV илгээнэ үү.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footgrid">
+      <div class="mini">© <span id="y"></span> Nova Life Insurance — Амьдралын төлөө</div>
+      <div class="mini"><a href="#">Нууцлал</a> · <a href="#">Нөхцөл</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
